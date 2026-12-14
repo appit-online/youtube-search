@@ -103,6 +103,22 @@ export class ParserService {
   }
 
 
+  public cleanUpName(name: string): string {
+   return  name
+      // Unicode-Escape-Sequenzen wie \uXXXX in Zeichen umwandeln
+     .replace(/\\u[\dA-Fa-f]{4}/g, (match) =>
+       String.fromCharCode(parseInt(match.slice(2), 16))
+     )
+     .replace(/&amp;/gi, '&')
+     .replace(/&quot;/gi, '"')
+     .replace(/&lt;/gi, '<')
+     .replace(/&gt;/gi, '>')
+     .replace(/&apos;/gi, "'")
+     .replace(/[^\p{L}\p{N}\s\-_.,!?'":;%&()]/gu, '')
+     .replace(/\s+/g, ' ')
+     .trim();
+  }
+
   private parseLockup(lm: any) {
     try {
       const videoId: string = lm.contentId;
@@ -182,21 +198,4 @@ export class ParserService {
     const mult: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9 };
     return Math.round(parseFloat(m[1]) * (mult[(m[2] || '').toUpperCase()] || 1)) || 0;
   }
-
-  public cleanUpName(name: string): string {
-   return  name
-      // Unicode-Escape-Sequenzen wie \uXXXX in Zeichen umwandeln
-     .replace(/\\u[\dA-Fa-f]{4}/g, (match) =>
-       String.fromCharCode(parseInt(match.slice(2), 16))
-     )
-     .replace(/&amp;/gi, '&')
-     .replace(/&quot;/gi, '"')
-     .replace(/&lt;/gi, '<')
-     .replace(/&gt;/gi, '>')
-     .replace(/&apos;/gi, "'")
-     .replace(/[^\p{L}\p{N}\s\-_.,!?'":;%&()]/gu, '')
-     .replace(/\s+/g, ' ')
-     .trim();
-  }
-
 }
