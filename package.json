@@ -1,6 +1,6 @@
 {
   "name": "youtube-search-without-api-key",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Search videos on YouTube without API key",
   "exports": "./lib/index.js",
   "types": "lib/index.d.ts",
@@ -41,7 +41,6 @@
   "homepage": "https://github.com/appit-online/youtube-search#readme",
   "devDependencies": {
     "@types/got": "^9.6.12",
-    "@types/jsonpath": "^0.2.4",
     "@types/node": "^24.0.8",
     "@typescript-eslint/eslint-plugin": "^6.11.0",
     "@typescript-eslint/parser": "^6.11.0",
@@ -51,7 +50,6 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
-    "got": "^14.4.7",
-    "jsonpath": "^1.1.1"
+    "got": "^14.4.7"
   }
 }
